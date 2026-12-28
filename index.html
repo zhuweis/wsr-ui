@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WSR UI — WEI [ai] Design System</title>
+  <meta name="description" content="WSR STUDIO design system fusing Obsidian/Paper monochrome, IBM Carbon precision, and Material 3 tactility." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
+  <link rel="stylesheet" href="./tokens.css?v=7" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
+</head>
+<body>
+  <!-- Sticky Top Bar with Prominent Dark / Light Toggle & ⌘K -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand-mark" href="#view=ui">
+        <span class="wei-mark">WEI <em>[ui]</em></span>
+      </a>
+      <span class="brand-sep">/</span>
+      <a class="brand-back" href="/">zhuwei.design</a>
+    </div>
+
+    <div class="hub-tabs" role="tablist" aria-label="Workspace">
+      <button class="hub-tab active" data-hub="ui" type="button">UI <span class="hub-badge">40+</span></button>
+      <button class="hub-tab" data-hub="icons" type="button">Icons <span class="hub-badge">4K</span></button>
+      <button class="hub-tab" data-hub="webgl" type="button">WebGL <span class="hub-badge">06</span></button>
+      <button class="hub-tab" data-hub="three" type="button">Three.js <span class="hub-badge">06</span></button>
+    </div>
+
+    <div class="topbar-right">
+      <button id="openCmd" class="cmd-trigger" type="button">
+        <span>Search</span>
+        <span class="kbd">⌘K</span>
+      </button>
+
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button id="setDark" class="theme-opt active" type="button" title="Obsidian Dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          Dark
+        </button>
+        <button id="setLight" class="theme-opt" type="button" title="Warm Paper Light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          Light
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: UI SYSTEM -->
+  <div id="view-ui" class="hub-view active">
+  <div class="shell">
+    <aside class="rail">
+      <nav class="nav" aria-label="Sections">
+        <a href="#tokens" class="active"><span>Tokens</span><span class="nav-count">04</span></a>
+        <a href="#forms"><span>Forms</span><span class="nav-count">07</span></a>
+        <a href="#feedback"><span>Feedback</span><span class="nav-count">04</span></a>
+        <a href="#navigation"><span>Navigation</span><span class="nav-count">05</span></a>
+        <a href="#blocks"><span>Blocks</span><span class="nav-count">09</span></a>
+        <a href="#ai-ui"><span>AI UI</span><span class="nav-count">03</span></a>
+        <a href="#rules"><span>Rules</span><span class="nav-count">06</span></a>
+      </nav>
+      <div class="rail-footer">
+        <button id="copyAiPromptRail" class="btn btn-tonal btn-sm" type="button">Copy AI Prompt</button>
+        <div class="rail-links">
+          <a class="chip-link" href="./tokens.css" target="_blank">tokens.css</a>
+          <a class="chip-link" href="./llms.txt" target="_blank">llms.txt</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div>
+          <h1>WSR Design System</h1>
+          <p class="hero-sub">Obsidian · Paper · Luminous Mint — Carbon structure × Material tactility</p>
+        </div>
+        <div class="hero-actions">
+          <button id="copyAiPrompt" class="btn btn-primary btn-sm" type="button">Copy AI Prompt</button>
+          <a class="btn btn-outline btn-sm" href="./tokens.css" target="_blank">tokens.css</a>
+          <a class="btn btn-ghost btn-sm" href="./registry.json" target="_blank">registry.json</a>
+        </div>
+      </section>
+
+      <!-- 1. TOKENS -->
+      <section id="tokens" class="section">
+        <div class="section-head">
+          <h2>Tokens &amp; DNA</h2>
+          <span class="section-meta">click to copy</span>
+        </div>
+
+        <div class="dna-strip">
+          <div class="dna-card">
+            <span class="dna-tag">WSR STUDIO</span>
+            <span class="dna-title">Obsidian &amp; Warm Paper</span>
+            <span class="dna-sub">#050505 · #F2F1EC · #7CE8D8</span>
+          </div>
+          <div class="dna-card">
+            <span class="dna-tag">CARBON PRECISION</span>
+            <span class="dna-title">1px Structural Grid</span>
+            <span class="dna-sub">Flush inputs · Hairline tables · Left-bar alerts</span>
+          </div>
+          <div class="dna-card">
+            <span class="dna-tag">MATERIAL TACTILITY</span>
+            <span class="dna-title">Tonal Elevation</span>
+            <span class="dna-sub">Surface layers · Filter chips · FAB &amp; Sheets</span>
+          </div>
+        </div>
+
+        <div class="swatches" id="swatchGrid"></div>
+        <div class="gray-strip" id="grayStrip" aria-label="Neutral scale"></div>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Typography</span>
+              <button class="copy-btn" data-copy="typography" type="button">Copy</button>
+            </div>
+            <div class="specimen-body col">
+              <div class="type-list">
+                <div class="type-row">
+                  <span class="type-label">Display</span>
+                  <span style="font-family: var(--wsr-font-display); font-size: 28px; line-height: 1.08;">WSR Studio</span>
+                  <span class="type-spec">Serif · 48</span>
+                </div>
+                <div class="type-row">
+                  <span class="type-label">Heading</span>
+                  <span style="font-size: 17px; font-weight: 500; letter-spacing: -0.02em;">Interface System</span>
+                  <span class="type-spec">17 / 500</span>
+                </div>
+                <div class="type-row">
+                  <span class="type-label">Body</span>
+                  <span style="font-size: 14px;">Clean copy 清晰排版</span>
+                  <span class="type-spec">14 / 400</span>
+                </div>
+                <div class="type-row">
+                  <span class="type-label">Mono</span>
+                  <span style="font-family: var(--wsr-font-mono); font-size: 12px; color: var(--wsr-accent);">--wsr-accent: #7ce8d8</span>
+                  <span class="type-spec">12 / 400</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Radius &amp; Space</span>
+              <button class="copy-btn" data-copy="geometry" type="button">Copy</button>
+            </div>
+            <div class="specimen-body col" style="gap: 18px;">
+              <div class="radius-row">
+                <div class="radius-item" data-token="--wsr-radius-sharp: 2px"><div class="radius-box" style="border-radius: 2px;"></div><span>2px</span></div>
+                <div class="radius-item" data-token="--wsr-radius-sm: 6px"><div class="radius-box" style="border-radius: 6px;"></div><span>6px</span></div>
+                <div class="radius-item" data-token="--wsr-radius-md: 10px"><div class="radius-box" style="border-radius: 10px;"></div><span>10px</span></div>
+                <div class="radius-item" data-token="--wsr-radius-lg: 14px"><div class="radius-box" style="border-radius: 14px;"></div><span>14px</span></div>
+                <div class="radius-item" data-token="--wsr-radius-full: 9999px"><div class="radius-box" style="border-radius: 9999px;"></div><span>full</span></div>
+              </div>
+              <div class="space-row">
+                <div class="space-item"><span>8px</span><div class="space-bar" style="width: 14%;"></div></div>
+                <div class="space-item"><span>16px</span><div class="space-bar" style="width: 28%;"></div></div>
+                <div class="space-item"><span>24px</span><div class="space-bar" style="width: 44%;"></div></div>
+                <div class="space-item"><span>48px</span><div class="space-bar" style="width: 78%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. FORMS -->
+      <section id="forms" class="section">
+        <div class="section-head">
+          <h2>Forms &amp; Actions</h2>
+          <span class="section-meta">carbon · material · shadcn</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="specimen span-2">
+            <div class="specimen-bar">
+              <span class="specimen-title">Buttons &amp; FAB <span class="source-tag">variants · sizes · tonal</span></span>
+              <button class="copy-btn" data-copy="button" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body" style="gap: 10px;">
+              <button class="btn btn-primary" type="button">Primary</button>
+              <button class="btn btn-tonal" type="button">Tonal Mint</button>
+              <button class="btn btn-secondary" type="button">Secondary</button>
+              <button class="btn btn-outline" type="button">Outline</button>
+              <button class="btn btn-ghost" type="button">Ghost</button>
+              <button class="btn btn-spark" type="button">Spark</button>
+              <button class="btn btn-danger" type="button">Delete</button>
+              <button class="btn btn-secondary" type="button" disabled><span class="spinner"></span>Loading</button>
+              <button class="fab" type="button" id="fabDemo">+ New Canvas</button>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Button Group <span class="source-tag">carbon</span></span>
+              <button class="copy-btn" data-copy="btn-group" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body col" style="align-items: flex-start; gap: 14px;">
+              <div class="btn-group" data-group>
+                <button class="active" type="button">Day</button>
+                <button type="button">Week</button>
+                <button type="button">Month</button>
+                <button type="button">Year</button>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn btn-primary btn-sm" type="button">Small</button>
+                <button class="btn btn-primary" type="button">Default</button>
+                <button class="btn btn-primary btn-lg" type="button">Large</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Inputs <span class="source-tag">carbon flush · bordered</span></span>
+              <button class="copy-btn" data-copy="input" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body col" style="gap: 10px;">
+              <input class="input-carbon" type="text" placeholder="Carbon bottom-line input..." />
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input class="input" type="text" placeholder="Search tokens..." />
+              </div>
+              <input class="input error" type="text" value="Invalid endpoint" aria-label="Error input" />
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Select &amp; Textarea</span>
+              <button class="copy-btn" data-copy="select" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body col" style="gap: 10px;">
+              <select class="select" aria-label="Model">
+                <option>WSR / Monochrome Dark</option>
+                <option>WSR / Architectural Paper</option>
+                <option>Carbon / High-Density</option>
+              </select>
+              <textarea id="demoTextarea" class="textarea" placeholder="Brief note..." maxlength="120"></textarea>
+              <div style="text-align: right; font-family: var(--wsr-font-mono); font-size: 11px; color: var(--wsr-fg-muted);"><span id="charCount">0</span> / 120</div>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Selection Controls</span>
+              <button class="copy-btn" data-copy="switch" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body col" style="gap: 12px;">
+              <div class="control-row">
+                <span>Luminous focus ring</span>
+                <button class="switch" role="switch" aria-checked="true" type="button" aria-label="Focus ring"></button>
+              </div>
+              <div class="control-row">
+                <span>Reduced motion</span>
+                <button class="switch" role="switch" aria-checked="false" type="button" aria-label="Reduced motion"></button>
+              </div>
+              <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                <label class="check-label"><input type="checkbox" checked /> Tokens</label>
+                <label class="check-label"><input type="checkbox" /> Registry</label>
+                <label class="check-label"><input type="radio" name="grid" checked /> 4px</label>
+                <label class="check-label"><input type="radio" name="grid" /> 8px</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen span-2">
+            <div class="specimen-bar">
+              <span class="specimen-title">Slider, Progress &amp; Skeleton</span>
+              <button class="copy-btn" data-copy="slider" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body col" style="gap: 16px;">
+              <div class="control-row">
+                <span>Opacity</span>
+                <span id="sliderVal" style="font-family: var(--wsr-font-mono); font-size: 12px; color: var(--wsr-accent);">68%</span>
+              </div>
+              <input id="demoSlider" class="range" type="range" min="0" max="100" value="68" />
+              <div class="progress"><div id="demoProgress" class="progress-bar" style="width: 68%;"></div></div>
+              <div style="display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: center;">
+                <div class="skeleton" style="width: 36px; height: 36px; border-radius: 9999px;"></div>
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                  <div class="skeleton" style="width: 45%;"></div>
+                  <div class="skeleton" style="width: 80%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FEEDBACK -->
+      <section id="feedback" class="section">
+        <div class="section-head">
+          <h2>Feedback &amp; Overlays</h2>
+          <span class="section-meta">carbon · material · radix</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Inline Alerts <span class="source-tag">carbon</span></span>
+              <button class="copy-btn" data-copy="alert" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body col" style="gap: 8px;">
+              <div class="alert info"><span>Synced with tokens.css</span><span class="source-tag">Info</span></div>
+              <div class="alert success"><span>Deployed to /ui/</span><span class="source-tag">OK</span></div>
+              <div class="alert warning"><span>Cache expires in 12h</span><span class="source-tag">Warn</span></div>
+              <div class="alert danger"><span>Missing contrast ratio</span><span class="source-tag">Error</span></div>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Filter Chips &amp; Badges <span class="source-tag">material</span></span>
+              <button class="copy-btn" data-copy="chips" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body col" style="align-items: flex-start; gap: 14px;">
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button class="chip selected" type="button">✓ WebGL</button>
+                <button class="chip selected" type="button">✓ SaaS</button>
+                <button class="chip" type="button">Brand</button>
+                <button class="chip" type="button">Motion</button>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="badge">Neutral</span>
+                <span class="badge badge-accent">WEI [ai]</span>
+                <span class="badge"><span class="dot dot-success"></span>Live</span>
+                <span class="badge"><span class="dot dot-warning"></span>Draft</span>
+                <span class="badge"><span class="dot dot-danger"></span>Alert</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Tooltip &amp; Popover</span>
+              <button class="copy-btn" data-copy="popover" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body" style="gap: 12px;">
+              <div class="tip-wrap">
+                <button class="btn btn-outline btn-sm" type="button">Hover Tooltip</button>
+                <span class="tip-bubble">⌘C to copy</span>
+              </div>
+              <div class="popover-wrap">
+                <button id="popoverBtn" class="btn btn-secondary btn-sm" type="button">Actions ▾</button>
+                <div id="popoverMenu" class="popover-menu">
+                  <button type="button" data-action="Duplicate">Duplicate</button>
+                  <button type="button" data-action="Export CSS">Export CSS</button>
+                  <button type="button" data-action="Archive" style="color: var(--wsr-danger);">Archive</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Overlays &amp; Snackbar</span>
+              <button class="copy-btn" data-copy="dialog" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body">
+              <button id="openDialog" class="btn btn-secondary btn-sm" type="button">Dialog</button>
+              <button id="openDrawer" class="btn btn-secondary btn-sm" type="button">Side Drawer</button>
+              <button id="openCmdBtn" class="btn btn-outline btn-sm" type="button">⌘K Palette</button>
+              <button id="triggerToast" class="btn btn-tonal btn-sm" type="button">Snackbar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. NAVIGATION -->
+      <section id="navigation" class="section">
+        <div class="section-head">
+          <h2>Navigation</h2>
+          <span class="section-meta">tabs · stepper · accordion</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="specimen span-2">
+            <div class="specimen-bar">
+              <span class="specimen-title">Navbar &amp; Avatars</span>
+              <button class="copy-btn" data-copy="navbar" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body col" style="gap: 14px;">
+              <div class="mini-nav">
+                <span class="wei-mark">WEI <em>[ai]</em></span>
+                <div class="mini-nav-links">
+                  <span>Works</span><span>AI Lab</span><span>UI</span><span>About</span>
+                </div>
+                <div class="avatars">
+                  <span class="avatar" style="background: var(--wsr-accent); color: var(--wsr-accent-fg);">ZW</span>
+                  <span class="avatar">AI</span>
+                  <span class="avatar">+3</span>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+                <div class="crumbs">
+                  <span>zhuwei.design</span><span>/</span><span>ui</span><span>/</span><span class="current">navigation</span>
+                </div>
+                <div class="pagination" id="demoPagination">
+                  <button class="page-btn" type="button">‹</button>
+                  <button class="page-btn active" type="button">1</button>
+                  <button class="page-btn" type="button">2</button>
+                  <button class="page-btn" type="button">3</button>
+                  <button class="page-btn" type="button">›</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Tabs <span class="source-tag">carbon underline · pill</span></span>
+              <button class="copy-btn" data-copy="tabs" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body col" style="gap: 16px; align-items: flex-start;">
+              <div class="utabs" data-utabs>
+                <button class="utab active" type="button">Overview</button>
+                <button class="utab" type="button">Tokens</button>
+                <button class="utab" type="button">Spec</button>
+              </div>
+              <div class="tabs">
+                <button class="tab active" type="button">Preview</button>
+                <button class="tab" type="button">JSX</button>
+                <button class="tab" type="button">CSS</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Accordion</span>
+              <button class="copy-btn" data-copy="accordion" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body">
+              <div class="accordion">
+                <div class="acc-item open">
+                  <button class="acc-head" type="button"><span>Dark / Light tokens</span><span>−</span></button>
+                  <div class="acc-body">Obsidian #050505 &amp; Warm Paper #F2F1EC via data-theme.</div>
+                </div>
+                <div class="acc-item">
+                  <button class="acc-head" type="button"><span>AI Agent ready</span><span>+</span></button>
+                  <div class="acc-body">Load /ui/llms.txt + /ui/tokens.css in any coding prompt.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen span-2">
+            <div class="specimen-bar">
+              <span class="specimen-title">Stepper <span class="source-tag">material · carbon</span></span>
+              <button class="copy-btn" data-copy="stepper" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body">
+              <div class="stepper" id="demoStepper">
+                <div class="step active"><span class="step-num">1</span><span>Tokens</span></div>
+                <div class="step"><span class="step-num">2</span><span>Components</span></div>
+                <div class="step"><span class="step-num">3</span><span>Deploy</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. BLOCKS -->
+      <section id="blocks" class="section">
+        <div class="section-head">
+          <h2>Data &amp; Blocks</h2>
+          <span class="section-meta">carbon table · bento · pricing</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="specimen span-2">
+            <div class="specimen-bar">
+              <span class="specimen-title">KPI Metric Grid</span>
+              <button class="copy-btn" data-copy="kpi" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body">
+              <div class="kpi-strip">
+                <div class="kpi-cell">
+                  <div class="kpi-label">Components</div>
+                  <div class="kpi-val">32</div>
+                  <div class="kpi-delta">+20 today</div>
+                </div>
+                <div class="kpi-cell">
+                  <div class="kpi-label">Bundle</div>
+                  <div class="kpi-val">18 KB</div>
+                  <div class="kpi-delta">Zero deps</div>
+                </div>
+                <div class="kpi-cell">
+                  <div class="kpi-label">Latency</div>
+                  <div class="kpi-val">42ms</div>
+                  <div class="kpi-delta">Edge / Nginx</div>
+                </div>
+                <div class="kpi-cell">
+                  <div class="kpi-label">Contrast</div>
+                  <div class="kpi-val">AAA</div>
+                  <div class="kpi-delta">Dark + Light</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen span-2">
+            <div class="specimen-bar">
+              <span class="specimen-title">Bento Grid <span class="source-tag">wsr studio</span></span>
+              <button class="copy-btn" data-copy="bento" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body">
+              <div class="bento">
+                <div class="bento-card">
+                  <span class="badge badge-accent" style="align-self: flex-start;">Luminous Mint</span>
+                  <div>
+                    <div class="bento-title">AI-Native Surfaces</div>
+                    <div class="bento-meta">tokens.css · 1px hairline</div>
+                  </div>
+                </div>
+                <div class="bento-card">
+                  <span class="badge" style="align-self: flex-start;"><span class="dot dot-success"></span>Live</span>
+                  <div>
+                    <div class="bento-title">Carbon × Material</div>
+                    <div class="bento-meta">Precision + Tactility</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen span-2">
+            <div class="specimen-bar">
+              <span class="specimen-title">Structured Data Table <span class="source-tag">carbon</span></span>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <input id="tableSearch" class="input" style="width: 150px; height: 26px; font-size: 12px;" placeholder="Filter..." />
+                <div class="tabs" id="tableFilter">
+                  <button class="tab active" data-filter="all" type="button">All</button>
+                  <button class="tab" data-filter="live" type="button">Live</button>
+                  <button class="tab" data-filter="draft" type="button">Draft</button>
+                </div>
+                <button class="copy-btn" data-copy="table" type="button">Copy JSX</button>
+              </div>
+            </div>
+            <div class="specimen-body">
+              <div class="table-wrap">
+                <table class="table" id="demoTable">
+                  <thead>
+                    <tr>
+                      <th style="width: 30px;"><input id="checkAll" type="checkbox" aria-label="Select all" /></th>
+                      <th>Project</th>
+                      <th>Category</th>
+                      <th>Status</th>
+                      <th style="text-align: right;">Updated</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-status="live">
+                      <td><input type="checkbox" /></td>
+                      <td>WSR UI</td>
+                      <td style="color: var(--wsr-fg-secondary);">Design System</td>
+                      <td><span class="badge"><span class="dot dot-success"></span>Live</span></td>
+                      <td style="text-align: right; font-family: var(--wsr-font-mono); color: var(--wsr-fg-muted);">2026.12</td>
+                    </tr>
+                    <tr data-status="live">
+                      <td><input type="checkbox" /></td>
+                      <td>PrimaLux</td>
+                      <td style="color: var(--wsr-fg-secondary);">Biotech Identity</td>
+                      <td><span class="badge"><span class="dot dot-success"></span>Live</span></td>
+                      <td style="text-align: right; font-family: var(--wsr-font-mono); color: var(--wsr-fg-muted);">2026.11</td>
+                    </tr>
+                    <tr data-status="draft">
+                      <td><input type="checkbox" /></td>
+                      <td>WEI AI Canvas</td>
+                      <td style="color: var(--wsr-fg-secondary);">AI Product</td>
+                      <td><span class="badge"><span class="dot dot-warning"></span>Draft</span></td>
+                      <td style="text-align: right; font-family: var(--wsr-font-mono); color: var(--wsr-fg-muted);">2026.12</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Pricing</span>
+              <div class="tabs" id="billingToggle">
+                <button class="tab active" data-bill="mo" type="button">Mo</button>
+                <button class="tab" data-bill="yr" type="button">Yr</button>
+              </div>
+            </div>
+            <div class="specimen-body">
+              <div class="pricing-grid">
+                <div class="price-card">
+                  <span class="source-tag">Personal</span>
+                  <div class="price-num" data-mo="$0" data-yr="$0">$0</div>
+                  <ul class="price-list"><li>All tokens</li><li>MIT license</li></ul>
+                  <button class="btn btn-outline btn-sm" type="button">Use</button>
+                </div>
+                <div class="price-card featured">
+                  <span class="source-tag" style="color: var(--wsr-accent);">Studio</span>
+                  <div class="price-num" data-mo="$49" data-yr="$39">$49</div>
+                  <ul class="price-list"><li>Custom registry</li><li>AI blocks</li></ul>
+                  <button class="btn btn-primary btn-sm" type="button">Start</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Empty State</span>
+              <button class="copy-btn" data-copy="empty" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body">
+              <div class="empty-box">
+                <span class="wei-mark">WEI <em>[0]</em></span>
+                <span style="font-size: 13px; color: var(--wsr-fg-secondary);">No saved presets</span>
+                <button class="btn btn-primary btn-sm" type="button">Create preset</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen span-2">
+            <div class="specimen-bar">
+              <span class="specimen-title">Charts &amp; Gauges <span class="source-tag">svg · theme-aware</span></span>
+              <button class="copy-btn" data-copy="charts" type="button">Copy SVG</button>
+            </div>
+            <div class="specimen-body">
+              <div class="chart-row">
+                <div class="chart-box">
+                  <span class="source-tag">Spline · 7d</span>
+                  <svg viewBox="0 0 240 80" style="width:100%;height:72px;">
+                    <path d="M0 64 C 35 58, 50 28, 85 36 C 120 44, 145 14, 180 22 C 205 28, 222 10, 240 8" fill="none" stroke="var(--wsr-accent)" stroke-width="2"/>
+                    <path d="M0 64 C 35 58, 50 28, 85 36 C 120 44, 145 14, 180 22 C 205 28, 222 10, 240 8 L 240 80 L 0 80 Z" fill="var(--wsr-accent-soft)"/>
+                  </svg>
+                </div>
+                <div class="chart-box">
+                  <span class="source-tag">Bar · Usage</span>
+                  <svg viewBox="0 0 160 80" style="width:100%;height:72px;">
+                    <rect x="6" y="42" width="16" height="38" rx="2" fill="var(--wsr-surface-2)"/>
+                    <rect x="30" y="28" width="16" height="52" rx="2" fill="var(--wsr-surface-2)"/>
+                    <rect x="54" y="16" width="16" height="64" rx="2" fill="var(--wsr-accent)"/>
+                    <rect x="78" y="34" width="16" height="46" rx="2" fill="var(--wsr-surface-2)"/>
+                    <rect x="102" y="22" width="16" height="58" rx="2" fill="var(--wsr-surface-2)"/>
+                    <rect x="126" y="10" width="16" height="70" rx="2" fill="var(--wsr-spark)"/>
+                  </svg>
+                </div>
+                <div class="chart-box" style="align-items:center;justify-content:center;">
+                  <svg viewBox="0 0 80 80" style="width:68px;height:68px;">
+                    <circle cx="40" cy="40" r="30" fill="none" stroke="var(--wsr-surface-2)" stroke-width="7"/>
+                    <circle cx="40" cy="40" r="30" fill="none" stroke="var(--wsr-accent)" stroke-width="7" stroke-dasharray="145 189" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+                    <text x="40" y="44" text-anchor="middle" fill="var(--wsr-fg)" font-family="var(--wsr-font-mono)" font-size="13">78%</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">File Dropzone</span>
+              <button class="copy-btn" data-copy="dropzone" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body col" style="gap:10px;">
+              <label id="dropzone" class="dropzone">
+                <input id="dropInput" type="file" hidden />
+                <span class="wei-mark">DROP <em>[file]</em></span>
+                <span id="dropStatus" class="source-tag">Click or drop SVG / GLSL / JSON</span>
+              </label>
+              <div class="progress"><div id="dropBar" class="progress-bar" style="width: 0%;"></div></div>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Calendar Picker</span>
+              <span id="calSelected" class="source-tag">2026-12-29</span>
+            </div>
+            <div class="specimen-body">
+              <div class="calendar-grid" id="calGrid"></div>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Timeline</span>
+              <span class="source-tag">WSR Releases</span>
+            </div>
+            <div class="specimen-body">
+              <div class="timeline">
+                <div class="tl-item"><span>v3.0 WebGL + Three.js Hub</span><span class="source-tag">Today</span></div>
+                <div class="tl-item"><span>v2.5 4,049 Line/Solid Icons</span><span class="source-tag">12.26</span></div>
+                <div class="tl-item"><span>v2.0 Carbon × Material DNA</span><span class="source-tag">12.26</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Live Accent &amp; Rating</span>
+              <span class="source-tag">interactive</span>
+            </div>
+            <div class="specimen-body col" style="gap:14px;">
+              <div class="control-row">
+                <span>Accent Color</span>
+                <div class="accent-dots" id="accentPicker">
+                  <button class="accent-dot active" data-accent="#7ce8d8" style="background:#7ce8d8;" title="Luminous Mint" type="button"></button>
+                  <button class="accent-dot" data-accent="#ff5a1f" style="background:#ff5a1f;" title="Signal Vermilion" type="button"></button>
+                  <button class="accent-dot" data-accent="#3b82f6" style="background:#3b82f6;" title="Signal Cobalt" type="button"></button>
+                  <button class="accent-dot" data-accent="#f5b942" style="background:#f5b942;" title="Studio Gold" type="button"></button>
+                </div>
+              </div>
+              <div class="control-row">
+                <span>Rating</span>
+                <div class="stars" id="starRating">
+                  <button class="star-btn lit" data-v="1" type="button">★</button>
+                  <button class="star-btn lit" data-v="2" type="button">★</button>
+                  <button class="star-btn lit" data-v="3" type="button">★</button>
+                  <button class="star-btn lit" data-v="4" type="button">★</button>
+                  <button class="star-btn" data-v="5" type="button">★</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. AI UI -->
+      <section id="ai-ui" class="section">
+        <div class="section-head">
+          <h2>AI Interface</h2>
+          <span class="section-meta">composer · trace · code</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="specimen span-2">
+            <div class="specimen-bar">
+              <span class="specimen-title">Prompt Composer &amp; Stream <span class="source-tag">interactive</span></span>
+              <button class="copy-btn" data-copy="ai-composer" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body col">
+              <div class="ai-shell">
+                <div class="ai-chips">
+                  <button class="ai-chip" type="button" data-prompt="Generate a Carbon data table">Carbon data table</button>
+                  <button class="ai-chip" type="button" data-prompt="Build a Warm Paper pricing card">Warm Paper pricing</button>
+                  <button class="ai-chip" type="button" data-prompt="Add Luminous Mint focus ring">Luminous Mint focus</button>
+                </div>
+                <div class="ai-feed" id="aiFeed">
+                  <div class="ai-msg user">Use WSR tokens for a settings panel</div>
+                  <div class="ai-msg bot">
+                    <div style="display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap;">
+                      <span class="tool-pill"><span class="dot" style="color: var(--wsr-accent);"></span>tokens.css</span>
+                      <span class="tool-pill">carbon/grid</span>
+                    </div>
+                    Applied Obsidian <code>#050505</code>, 1px hairline border, and Luminous Mint focus.
+                  </div>
+                </div>
+                <form class="ai-composer" id="aiForm">
+                  <input id="aiInput" type="text" placeholder="Ask WEI [ai]..." autocomplete="off" />
+                  <button class="btn btn-primary btn-sm" type="submit">Send</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Agent Tool Trace</span>
+              <button class="copy-btn" data-copy="trace" type="button">Copy JSX</button>
+            </div>
+            <div class="specimen-body">
+              <div class="trace-list">
+                <div class="trace-step"><span><span class="dot dot-success" style="display:inline-block;margin-right:8px;"></span>Read tokens.css</span><span class="source-tag">12ms</span></div>
+                <div class="trace-step"><span><span class="dot dot-success" style="display:inline-block;margin-right:8px;"></span>Apply Carbon grid</span><span class="source-tag">38ms</span></div>
+                <div class="trace-step"><span><span class="dot" style="color:var(--wsr-accent);display:inline-block;margin-right:8px;"></span>Verify AAA contrast</span><span class="source-tag">19ms</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen-bar">
+              <span class="specimen-title">Code Block</span>
+              <button class="copy-btn" data-copy="codeblock" type="button">Copy</button>
+            </div>
+            <div class="specimen-body">
+<pre class="code-box">/* Import WSR tokens */
+@import "https://www.zhuwei.design/ui/tokens.css";
+
+.card {
+  background: var(--wsr-surface);
+  border: 1px solid var(--wsr-border);
+  border-radius: var(--wsr-radius-md);
+}</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. RULES -->
+      <section id="rules" class="section">
+        <div class="section-head">
+          <h2>Rules</h2>
+          <span class="section-meta">Do / Don't</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="rule-card">
+            <div class="rule-preview">
+              <button class="btn btn-primary btn-sm" type="button">Publish</button>
+              <button class="btn btn-ghost btn-sm" type="button">Cancel</button>
+            </div>
+            <div class="rule-foot"><span>One primary CTA</span><span class="rule-tag do">Do</span></div>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-preview">
+              <button class="btn btn-primary btn-sm" type="button">Save</button>
+              <button class="btn btn-primary btn-sm" type="button">Share</button>
+              <button class="btn btn-primary btn-sm" type="button">Run</button>
+            </div>
+            <div class="rule-foot"><span>Competing primaries</span><span class="rule-tag dont">Don't</span></div>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-preview">
+              <div style="width: 120px; height: 40px; border-radius: 10px; background: var(--wsr-surface); border: 1px solid var(--wsr-border);"></div>
+            </div>
+            <div class="rule-foot"><span>1px structural hairline</span><span class="rule-tag do">Do</span></div>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-preview">
+              <div style="width: 120px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, #3b82f6, #ec4899); box-shadow: 0 10px 22px rgba(236,72,153,0.4);"></div>
+            </div>
+            <div class="rule-foot"><span>Generic neon glow</span><span class="rule-tag dont">Don't</span></div>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-preview">
+              <span class="badge badge-accent">Luminous Mint</span>
+            </div>
+            <div class="rule-foot"><span>Signal accent only</span><span class="rule-tag do">Do</span></div>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-preview">
+              <span class="badge" style="background:#a855f7;color:#fff;border:0;">New</span>
+              <span class="badge" style="background:#ec4899;color:#fff;border:0;">Hot</span>
+              <span class="badge" style="background:#eab308;color:#000;border:0;">Pro</span>
+            </div>
+            <div class="rule-foot"><span>Rainbow badges</span><span class="rule-tag dont">Don't</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  </div>
+
+  <!-- VIEW 2: ICON LIBRARY (4,049 ICONS) -->
+  <div id="view-icons" class="hub-view">
+    <div class="hub-wide">
+      <div class="lab-bar">
+        <div>
+          <h2 style="margin:0;font-size:20px;font-weight:500;">Icon Library</h2>
+          <span class="section-meta" id="iconMeta">4,049 icons · MIT · click to copy</span>
+        </div>
+        <div class="input-wrap" style="width: 260px;">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="iconSearch" class="input" style="height: 32px; font-size: 12px;" type="text" placeholder="Search 4,049 icons..." />
+        </div>
+      </div>
+
+      <div class="icon-toolbar">
+        <div class="icon-controls">
+          <div class="tabs" id="iconStyleTabs" title="Icon style">
+            <button class="tab active" data-style="line" type="button">Line (2.5k)</button>
+            <button class="tab" data-style="solid" type="button">Solid (1.5k)</button>
+          </div>
+          <div class="tabs" id="iconCatTabs">
+            <button class="tab active" data-cat="all" type="button">All</button>
+            <button class="tab" data-cat="ui" type="button">UI</button>
+            <button class="tab" data-cat="arrows" type="button">Arrows</button>
+            <button class="tab" data-cat="ai" type="button">AI &amp; Dev</button>
+            <button class="tab" data-cat="media" type="button">Media</button>
+            <button class="tab" data-cat="files" type="button">Files</button>
+            <button class="tab" data-cat="design" type="button">Design</button>
+            <button class="tab" data-cat="business" type="button">Business</button>
+            <button class="tab" data-cat="devices" type="button">Devices</button>
+          </div>
+        </div>
+        <div class="icon-controls">
+          <div class="tabs" id="iconStrokeTabs" title="Stroke width">
+            <button class="tab" data-stroke="1.25" type="button">1.25</button>
+            <button class="tab active" data-stroke="1.5" type="button">1.5</button>
+            <button class="tab" data-stroke="2" type="button">2.0</button>
+          </div>
+          <div class="tabs" id="iconSizeTabs" title="Icon size">
+            <button class="tab" data-size="16" type="button">16</button>
+            <button class="tab active" data-size="20" type="button">20</button>
+            <button class="tab" data-size="24" type="button">24</button>
+          </div>
+          <div class="tabs" id="iconFmtTabs" title="Copy format">
+            <button class="tab active" data-fmt="svg" type="button">SVG</button>
+            <button class="tab" data-fmt="jsx" type="button">JSX</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="icon-library-grid" id="iconGrid"></div>
+      <div id="iconPager" style="display:flex;justify-content:center;gap:8px;margin-top:20px;">
+        <button id="iconLoadMore" class="btn btn-secondary btn-sm" type="button">Load more</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 3: WEBGL / GLSL SHADERS -->
+  <div id="view-webgl" class="hub-view">
+    <div class="hub-wide">
+      <div class="lab-bar">
+        <div>
+          <h2 style="margin:0;font-size:20px;font-weight:500;">WebGL Shaders</h2>
+          <span class="section-meta">6 real-time GLSL fragment shaders · move pointer over canvas</span>
+        </div>
+        <div class="lab-controls">
+          <label class="lab-slider">Speed <input id="glSpeed" type="range" min="0" max="2.5" step="0.1" value="1" /></label>
+          <label class="lab-slider">Scale <input id="glScale" type="range" min="0.5" max="2" step="0.1" value="1" /></label>
+        </div>
+      </div>
+      <div class="grid-2" id="webglGrid"></div>
+    </div>
+  </div>
+
+  <!-- VIEW 4: THREE.JS / 3D COMPONENTS -->
+  <div id="view-three" class="hub-view">
+    <div class="hub-wide">
+      <div class="lab-bar">
+        <div>
+          <h2 style="margin:0;font-size:20px;font-weight:500;">Three.js 3D Components</h2>
+          <span class="section-meta">6 interactive 3D scenes · drag canvas to orbit · self-hosted Three.js</span>
+        </div>
+        <div class="lab-controls">
+          <label class="lab-slider">Speed <input id="threeSpeed" type="range" min="0" max="2.5" step="0.1" value="1" /></label>
+          <label class="check-label"><input id="threeWire" type="checkbox" /> Wireframe</label>
+          <label class="check-label"><input id="threeAuto" type="checkbox" checked /> Auto-rotate</label>
+        </div>
+      </div>
+      <div class="grid-2" id="threeGrid"></div>
+    </div>
+  </div>
+
+  <!-- Dialog -->
+  <dialog id="demoDialog" class="wsr-dialog">
+    <div class="dialog-inner">
+      <h3 class="dialog-title">WSR UI Registry</h3>
+      <input class="input" type="text" value="https://www.zhuwei.design/ui/tokens.css" readonly />
+      <div class="dialog-actions">
+        <button id="closeDialog" class="btn btn-ghost btn-sm" type="button">Cancel</button>
+        <button id="confirmDialog" class="btn btn-primary btn-sm" type="button">Copy URL</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Command Palette (⌘K) -->
+  <dialog id="cmdDialog" class="wsr-dialog">
+    <div class="dialog-inner">
+      <input id="cmdInput" class="input" type="text" placeholder="Jump to section or component..." />
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </dialog>
+
+  <!-- Side Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop">
+    <div class="drawer-panel">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <span class="wei-mark">WEI <em>[sheet]</em></span>
+          <button id="closeDrawer" class="btn btn-ghost btn-sm" type="button">✕</button>
+        </div>
+        <div class="trace-list">
+          <div class="trace-step"><span>Theme</span><span id="drawerTheme" class="source-tag">Dark</span></div>
+          <div class="trace-step"><span>Base Grid</span><span class="source-tag">4px</span></div>
+          <div class="trace-step"><span>Accent</span><span class="source-tag">#7CE8D8</span></div>
+        </div>
+      </div>
+      <button id="drawerDone" class="btn btn-primary" type="button">Done</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js?v=7"></script>
+</body>
+</html>

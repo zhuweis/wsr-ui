@@ -1,0 +1,97 @@
+/* WSR UI — Design Tokens (v2.0)
+ * https://www.zhuwei.design/ui/tokens.css
+ * DNA: WSR STUDIO Luminous Monochrome + Carbon Precision + Material Tonal Elevation
+ */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* WSR Dark Surfaces (Obsidian -> Ink Steel -> Elevated) */
+  --wsr-bg: #050505;
+  --wsr-surface: #0b0d12;
+  --wsr-surface-2: #12151c;
+  --wsr-surface-hover: #191d26;
+
+  /* Carbon-style Structural Hairlines */
+  --wsr-border: rgba(242, 243, 244, 0.12);
+  --wsr-border-strong: rgba(242, 243, 244, 0.24);
+
+  /* Ink */
+  --wsr-fg: #f2f3f4;
+  --wsr-fg-secondary: rgba(242, 243, 244, 0.64);
+  --wsr-fg-muted: rgba(242, 243, 244, 0.42);
+
+  /* WSR Signature Accents (from zhuwei.design AI Lab) */
+  --wsr-primary: #f2f3f4;
+  --wsr-primary-fg: #050505;
+  --wsr-accent: #7ce8d8;            /* Luminous Mint */
+  --wsr-accent-fg: #050505;
+  --wsr-accent-soft: rgba(124, 232, 216, 0.14);
+  --wsr-spark: #ff5a1f;             /* Signal Vermilion */
+  --wsr-spark-soft: rgba(255, 90, 31, 0.15);
+
+  /* Semantic */
+  --wsr-success: #5ef2b6;
+  --wsr-success-soft: rgba(94, 242, 182, 0.12);
+  --wsr-warning: #f5b942;
+  --wsr-warning-soft: rgba(245, 185, 66, 0.12);
+  --wsr-danger: #ff5a4f;
+  --wsr-danger-soft: rgba(255, 90, 79, 0.14);
+
+  /* Geometry (Carbon 2px sharp -> Material 12px tonal cards) */
+  --wsr-radius-sharp: 2px;
+  --wsr-radius-sm: 6px;
+  --wsr-radius-md: 10px;
+  --wsr-radius-lg: 14px;
+  --wsr-radius-full: 9999px;
+
+  /* Typography */
+  --wsr-font-display: 'Anthropic Serif', Georgia, 'Songti SC', serif;
+  --wsr-font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'PingFang SC', sans-serif;
+  --wsr-font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+
+  /* Elevation */
+  --wsr-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --wsr-shadow-md: 0 14px 36px rgba(0, 0, 0, 0.65);
+
+  /* Motion */
+  --wsr-ease: cubic-bezier(0.2, 0, 0, 1);
+  --wsr-fast: 140ms;
+  --wsr-normal: 220ms;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* WSR Light Surfaces (Warm Architectural Paper from zhuwei.design) */
+  --wsr-bg: #f2f1ec;
+  --wsr-surface: #eae9e5;
+  --wsr-surface-2: #e1e0da;
+  --wsr-surface-hover: #d8d7d0;
+
+  --wsr-border: rgba(20, 20, 19, 0.13);
+  --wsr-border-strong: rgba(20, 20, 19, 0.28);
+
+  --wsr-fg: #141413;
+  --wsr-fg-secondary: rgba(20, 20, 19, 0.66);
+  --wsr-fg-muted: #87867f;
+
+  --wsr-primary: #141413;
+  --wsr-primary-fg: #f2f1ec;
+  --wsr-accent: #0f766e;            /* Deep Luminous Teal */
+  --wsr-accent-fg: #ffffff;
+  --wsr-accent-soft: rgba(15, 118, 110, 0.12);
+  --wsr-spark: #e04810;             /* Signal Vermilion */
+  --wsr-spark-soft: rgba(224, 72, 16, 0.12);
+
+  --wsr-success: #15803d;
+  --wsr-success-soft: rgba(21, 128, 61, 0.11);
+  --wsr-warning: #b45309;
+  --wsr-warning-soft: rgba(180, 83, 9, 0.11);
+  --wsr-danger: #dc2626;
+  --wsr-danger-soft: rgba(220, 38, 38, 0.11);
+
+  --wsr-shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.06);
+  --wsr-shadow-md: 0 14px 36px rgba(20, 20, 19, 0.12);
+}

@@ -1,0 +1,23 @@
+# WSR UI — Design System (WEI [ai] / WSR STUDIO)
+
+> URL: https://www.zhuwei.design/ui/
+> Tokens: https://www.zhuwei.design/ui/tokens.css
+> Registry: https://www.zhuwei.design/ui/registry.json
+> Owner: Zhu Wei (朱玮) — WSR STUDIO
+
+## Signature DNA
+WSR UI fuses three foundations:
+1. **WSR Studio Identity**: Obsidian dark (`#050505`) + Warm Architectural Paper light (`#f2f1ec`), paired with Luminous Mint (`#7ce8d8` / `#0f766e`) and Signal Vermilion (`#ff5a1f`).
+2. **IBM Carbon Precision**: 1px structural hairlines, flush data grids, left-bar inline notifications, sharp 2px/6px interactive controls, keyboard-first hierarchy.
+3. **Google Material 3 Tactility**: Tonal surface elevation (`bg` -> `surface` -> `surface-2`), state layers, segmented buttons, filter chips, FAB, snackbar, and side sheets.
+
+## Typography
+- Display: `Anthropic Serif` (editorial hero & brand titles)
+- UI Sans: `SF Pro Text`, `Inter`, `PingFang SC`, sans-serif
+- Mono: `SF Mono`, `JetBrains Mono`, ui-monospace
+
+## Hard Rules
+1. One primary action per view.
+2. Prefer tonal surface layers + 1px structural hairlines over heavy drop shadows.
+3. Reserve Luminous Mint (`--wsr-accent`) for focus, active states, and AI signals; Vermilion (`--wsr-spark`) for critical sparks.
+4. Keep UI copy minimal: active verbs, short labels, zero filler prose.
