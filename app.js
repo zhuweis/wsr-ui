@@ -1,5 +1,5 @@
-import { initWebGLLab, setWebGLParams, startWebGL, stopWebGL } from './webgl-lab.js?v=7';
-import { initThreeLab, setThreeParams, startThree, stopThree } from './three-lab.js?v=7';
+import { initWebGLLab, setWebGLParams, startWebGL, stopWebGL } from './webgl-lab.js?v=8';
+import { initThreeLab, setThreeParams, startThree, stopThree } from './three-lab.js?v=8';
 
 const SWATCHES = [
   { name: 'Background', var: '--wsr-bg', dark: '#050505', light: '#f2f1ec' },
@@ -57,10 +57,10 @@ const SNIPPETS = {
 };
 
 const CMD_ITEMS = [
-  { name: 'Switch to UI System', hub: 'ui', tag: 'Hub' },
-  { name: 'Switch to Icon Library (4,049)', hub: 'icons', tag: 'Hub' },
-  { name: 'Switch to WebGL Shaders (6)', hub: 'webgl', tag: 'Hub' },
-  { name: 'Switch to Three.js 3D (6)', hub: 'three', tag: 'Hub' },
+  { name: 'Switch to UI (40+)', hub: 'ui', tag: 'Hub' },
+  { name: 'Switch to Icons (4K)', hub: 'icons', tag: 'Hub' },
+  { name: 'Switch to Shaders (12)', hub: 'webgl', tag: 'Hub' },
+  { name: 'Switch to 3D (12)', hub: 'three', tag: 'Hub' },
   { name: 'Tokens & DNA', href: '#tokens', hub: 'ui', tag: 'UI' },
   { name: 'Buttons, Inputs & Slider', href: '#forms', hub: 'ui', tag: 'UI' },
   { name: 'Alerts, Chips & Overlays', href: '#feedback', hub: 'ui', tag: 'UI' },
