@@ -1,5 +1,5 @@
-import { initWebGLLab, setWebGLParams, startWebGL, stopWebGL } from './webgl-lab.js?v=8';
-import { initThreeLab, setThreeParams, startThree, stopThree } from './three-lab.js?v=8';
+import { initWebGLLab, setWebGLParams, startWebGL, stopWebGL } from './webgl-lab.js?v=9';
+import { initThreeLab, setThreeParams, startThree, stopThree } from './three-lab.js?v=9';
 
 const SWATCHES = [
   { name: 'Background', var: '--wsr-bg', dark: '#050505', light: '#f2f1ec' },
@@ -59,7 +59,7 @@ const SNIPPETS = {
 const CMD_ITEMS = [
   { name: 'Switch to UI (40+)', hub: 'ui', tag: 'Hub' },
   { name: 'Switch to Icons (4K)', hub: 'icons', tag: 'Hub' },
-  { name: 'Switch to Shaders (12)', hub: 'webgl', tag: 'Hub' },
+  { name: 'Switch to Shaders (14)', hub: 'webgl', tag: 'Hub' },
   { name: 'Switch to 3D (12)', hub: 'three', tag: 'Hub' },
   { name: 'Tokens & DNA', href: '#tokens', hub: 'ui', tag: 'UI' },
   { name: 'Buttons, Inputs & Slider', href: '#forms', hub: 'ui', tag: 'UI' },

@@ -44,6 +44,96 @@ float fbm(vec2 p) {
 
 export const SHADERS = [
   {
+    id: 'glass-block-10',
+    title: 'Block 10:00',
+    tag: 'Glass Brick · Refraction',
+    palette: ['#0B4DF0', '#45BDFF', '#DDF7EC', '#FFE45C', '#FF8F24'],
+    frag: `${COMMON}
+vec3 blockPalette(float y) {
+  vec3 c0 = vec3(0.043, 0.302, 0.941); // #0B4DF0
+  vec3 c1 = vec3(0.271, 0.741, 1.000); // #45BDFF
+  vec3 c2 = vec3(0.867, 0.969, 0.925); // #DDF7EC
+  vec3 c3 = vec3(1.000, 0.894, 0.361); // #FFE45C
+  vec3 c4 = vec3(1.000, 0.561, 0.141); // #FF8F24
+  vec3 col = mix(c4, c3, smoothstep(0.00, 0.28, y));
+  col = mix(col, c2, smoothstep(0.24, 0.54, y));
+  col = mix(col, c1, smoothstep(0.50, 0.78, y));
+  col = mix(col, c0, smoothstep(0.74, 1.00, y));
+  return col;
+}
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_res;
+  float aspect = u_res.x / u_res.y;
+  vec2 grid = vec2(6.0 * aspect, 6.0) * u_scale;
+  vec2 st = uv * grid;
+  vec2 cell = floor(st);
+  vec2 f = fract(st);
+  vec2 d = f - 0.5;
+  // Pillowed cushion lens normal per glass brick
+  vec2 edge = abs(d) * 2.0;
+  float bevel = smoothstep(0.62, 0.98, max(edge.x, edge.y));
+  vec2 lensOffset = d * (0.24 + 0.35 * dot(d, d)) + (u_mouse - 0.5) * 0.08;
+  float sampleY = clamp(uv.y + lensOffset.y * 0.32 + 0.04 * sin(u_time * 0.7 + cell.x * 0.9 + cell.y * 0.5), 0.0, 1.0);
+  vec3 col = blockPalette(sampleY);
+  // Subtle chromatic dispersion inside each tile
+  col.r = mix(col.r, blockPalette(clamp(sampleY + 0.035, 0.0, 1.0)).r, bevel * 0.55);
+  col.b = mix(col.b, blockPalette(clamp(sampleY - 0.035, 0.0, 1.0)).b, bevel * 0.55);
+  // Specular rim highlight on top-left & subtle AO near grout seam
+  vec2 lightDir = normalize(vec2(-0.7, 0.7) + (u_mouse - 0.5) * 0.8);
+  float rim = max(dot(normalize(d + 0.0001), lightDir), 0.0) * bevel;
+  col += vec3(0.95, 0.98, 1.0) * rim * 0.38;
+  float seam = smoothstep(0.93, 1.0, max(edge.x, edge.y));
+  col *= 1.0 - seam * 0.34;
+  // Frosted fine film grain
+  float g = (hash(gl_FragCoord.xy + fract(u_time) * 13.0) - 0.5) * 0.065;
+  gl_FragColor = vec4(clamp(col + g, 0.0, 1.0), 1.0);
+}`,
+  },
+  {
+    id: 'prism-fall',
+    title: 'Prism Fall',
+    tag: 'Diagonal Rays · Grain',
+    palette: ['#E4F1FF', '#96F4E8', '#DDCCFF', '#8CAEFB', '#678FDF'],
+    frag: `${COMMON}
+vec3 prismPalette(float t) {
+  vec3 c0 = vec3(0.404, 0.561, 0.875); // #678FDF
+  vec3 c1 = vec3(0.549, 0.682, 0.984); // #8CAEFB
+  vec3 c2 = vec3(0.867, 0.800, 1.000); // #DDCCFF
+  vec3 c3 = vec3(0.588, 0.957, 0.910); // #96F4E8
+  vec3 c4 = vec3(0.894, 0.945, 1.000); // #E4F1FF
+  vec3 col = mix(c0, c1, smoothstep(0.00, 0.28, t));
+  col = mix(col, c2, smoothstep(0.24, 0.52, t));
+  col = mix(col, c3, smoothstep(0.48, 0.78, t));
+  col = mix(col, c4, smoothstep(0.74, 1.00, t));
+  return col;
+}
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_res;
+  float aspect = u_res.x / u_res.y;
+  vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+  // Rotate ~32 deg for diagonal sunlight prism fall
+  float ang = 0.56 + (u_mouse.x - 0.5) * 0.22;
+  float ca = cos(ang), sa = sin(ang);
+  vec2 r = mat2(ca, -sa, sa, ca) * p;
+  float t = u_time * 0.35 + (u_mouse.y - 0.5) * 1.4;
+  float fan = r.x * (7.5 * u_scale) + sin(r.y * 2.2 + t * 0.5) * 0.55;
+  // Per-channel phase offset for prismatic chromatic dispersion
+  float wR = 0.5 + 0.5 * sin(fan + t + 0.38) * 0.65 + 0.35 * sin(fan * 1.9 - t * 0.6);
+  float wG = 0.5 + 0.5 * sin(fan + t) * 0.65 + 0.35 * sin(fan * 1.9 - t * 0.6 + 0.12);
+  float wB = 0.5 + 0.5 * sin(fan + t - 0.38) * 0.65 + 0.35 * sin(fan * 1.9 - t * 0.6 + 0.24);
+  vec3 col;
+  col.r = prismPalette(clamp(wR * 0.82 + (1.0 - uv.y) * 0.18, 0.0, 1.0)).r;
+  col.g = prismPalette(clamp(wG * 0.82 + (1.0 - uv.y) * 0.18, 0.0, 1.0)).g;
+  col.b = prismPalette(clamp(wB * 0.82 + (1.0 - uv.y) * 0.18, 0.0, 1.0)).b;
+  // Subtle warm champagne fringe at peak luminance
+  float peak = smoothstep(0.86, 1.0, (wR + wG) * 0.5);
+  col = mix(col, vec3(1.0, 0.94, 0.88), peak * 0.32);
+  // Tactile frosted acrylic grain
+  float g = (hash(gl_FragCoord.xy + fract(u_time) * 7.0) - 0.5) * 0.085;
+  gl_FragColor = vec4(clamp(col + g, 0.0, 1.0), 1.0);
+}`,
+  },
+  {
     id: 'fluid-noise',
     title: 'Luminous Fluid Noise',
     tag: 'fBm · Mouse',
@@ -355,16 +445,30 @@ export function initWebGLLab(container, onCopy) {
   SHADERS.forEach((sh) => {
     const card = document.createElement('div');
     card.className = 'specimen';
+    const paletteHtml = sh.palette
+      ? `<div class="shader-palette">${sh.palette
+          .map((hex) => {
+            const n = parseInt(hex.slice(1), 16);
+            const lum = ((n >> 16) & 255) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114;
+            const fg = lum < 140 ? 'rgba(255,255,255,0.92)' : 'rgba(11,13,18,0.85)';
+            return `<button class="shader-swatch" type="button" data-hex="${hex}" style="background:${hex};color:${fg};" title="Copy ${hex}"><span>${hex}</span></button>`;
+          })
+          .join('')}</div>`
+      : '';
     card.innerHTML = `
       <div class="specimen-bar">
         <span class="specimen-title">${sh.title} <span class="source-tag">${sh.tag}</span></span>
         <button class="copy-btn" type="button">Copy GLSL</button>
       </div>
       <div class="canvas-stage"><canvas width="480" height="300"></canvas></div>
+      ${paletteHtml}
     `;
     const canvas = card.querySelector('canvas');
     const ctx2d = canvas.getContext('2d');
     card.querySelector('.copy-btn').addEventListener('click', () => onCopy(sh.frag.trim(), `${sh.id}.frag`));
+    card.querySelectorAll('.shader-swatch').forEach((sw) => {
+      sw.addEventListener('click', () => onCopy(sw.getAttribute('data-hex'), sw.getAttribute('data-hex')));
+    });
     container.appendChild(card);
 
     const prog = createProgram(gl, sh.frag);

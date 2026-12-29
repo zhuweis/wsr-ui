@@ -1501,3 +1501,25 @@ dialog.wsr-dialog::backdrop { background: rgba(0, 0, 0, 0.58); backdrop-filter: 
   color: var(--wsr-fg-muted);
 }
 .hub-tab.active .hub-sup { color: var(--wsr-accent); }
+
+/* Interactive 5-Stop Shader Palette Strip */
+.shader-palette {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--wsr-border);
+}
+.shader-swatch {
+  height: 30px;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--wsr-font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  color: rgba(11, 13, 18, 0.85);
+  transition: filter var(--wsr-fast);
+}
+.shader-swatch:first-child { color: rgba(255, 255, 255, 0.92); }
+.shader-swatch:hover { filter: brightness(1.08); }
